@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI 智慧命題與雙平台自動匯入"
+  short_description: "共用題庫、跨學科查核、Kahoot 與 Wayground 雙平台建置及驗收"
+  default_prompt: "請使用 $ai-assessment-automation 依教材製作並查核跨平台題庫，按我指定的範圍匯入。"
