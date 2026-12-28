@@ -1,5 +1,6 @@
-"""AI Assessment 2.0: prepare, gate, export, resume, compare."""
+"""AI Assessment 3.0: prepare, gate, export, resume, compare."""
 from core import *
+from primary import review_items
 from convert import load,checks,key,route,wg
 from shutil import copyfile
 from tempfile import TemporaryDirectory
@@ -9,7 +10,7 @@ DIRS='01_原始教材 02_命題規劃 03_共用完整題庫 04_Kahoot 05_Waygrou
 def folder(root,i):return root/DIRS[i-1]
 def file(root,i,name,t,ext='json'):return folder(root,i)/f'{name}_{t}.{ext}'
 def manifest(data):
-    rows=[dict(id=q['id'],stem=q['stem'],checks=[f'{i} {s}' for i,s in enumerate(checks(q),1)]) for q in data['questions']]
+    rows=[dict(id=q['id'],stem=q['stem'],checks=[f'{i} {s}' for i,s in enumerate([*checks(q), *review_items(data,q)],1)]) for q in data['questions']]
     return dict(version=sha(data),complete=True,total=len(rows),units=sum(len(r['checks']) for r in rows),items=rows)
 
 def prepare(src,root):
@@ -51,6 +52,8 @@ def expected(q,p):
     mode,desc=route(q,p)
     fields=('id','type','stem','options','answer','pairs','groups','seconds','value','setup','image','file','points','points_expected','distractors')
     x={f:q[f] for f in fields if f in q}
+    if 'video_url' in q:
+        x.update(video_url=q['video_url'],timecode=q['timecode'])
     if p=='wayground':
         x['explanation']=q['explanation']
         if q['type']=='tf':x['type']='single'

@@ -24,6 +24,9 @@ def load(src):
     need(qs and isinstance(qs,list) and wg.text(raw['title']),'缺標題或題目')
     ids=set(); stems=set()
     for q in qs:
+        if q.get('subject',raw.get('subject'))=='tsl':
+            for field in ('video_url','timecode'):
+                if field in raw:q.setdefault(field,raw[field])
         k=q['type'];v=deepcopy(q)
         if k=='tf':
             need(q.get('options') in (['是','否'],['是','非'],['True','False']),'是非順序錯誤')
@@ -103,6 +106,11 @@ def key(q):
 
 def route(q,p):
     k=q['type']
+    if 'video_url' in q:
+        if k!='single' or not q.get('timecode'):return 'hold','影片題需單選及時間碼'
+        if p=='kahoot' and (size(q['stem'])>120 or len(q['options'])>4 or max(map(size,q['options']))>75):
+            return 'hold','影片題超出測驗限制'
+        return 'web','手動嵌入影片並核對時間碼、播放與授權，無法播放停用本題'
     if p=='wayground':
         if k in ('slider','slide','cloud'):return 'hold','無直接對應，另案重審'
         if k in wg.UI or 'file' in q:return 'web',wg.TYPES.get(k,k)

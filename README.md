@@ -1,8 +1,20 @@
-# AI 智慧評量 v2.0.0 ｜ Kahoot × Wayground
+# AI 智慧評量 v3.0.0 ｜ Kahoot! × Wayground 國小全領域版
 
 一份教材，建立兩個平台的評量。老師用繁體中文交代年級、範圍和題數，Codex 依教材命題、逐項查核、整理教師解析，再依授權操作網站。**沒有 Verify Content 也能使用**。可以只做本機檔案，保留上課前最後確認的機會。
 
 [下載整包 ZIP](https://github.com/prayer168/ai-assessment-automation/archive/refs/heads/main.zip) · [自然 20 題](examples/science.json) · [國語 9 題](examples/mandarin.json) · [回報問題](https://github.com/prayer168/ai-assessment-automation/issues)
+
+## 3.0 的教學應用
+
+支援國語文、英語文、本土語文、新住民語文、臺灣手語、數學、自然科學、社會、生活課程、健康與體育、藝術、綜合活動，另提供資訊與程式設計、科技教育與 STEAM、校訂課程、跨領域議題四種延伸用法。
+
+例如，可以附上校園節水調查表，告訴 Codex：
+
+> 請用 $ai-assessment-automation 依這份五年級調查表，出 3 題讀表、比較和推論題。每題標明資料列，說明錯誤選項反映哪一種誤解。若資料不足以判斷就列出原因。先給我審題表，確認後再製作兩站的匯入檔。
+
+新題庫請提供年級、教材版本、來源及評量目標。語文題需要指定語別，本土語文另註腔別或教材版本。手語需有授權影片、起訖時間及可播放的原生題，不能只用試算表。網頁匯入、影片及題型支援取決於帳號權限。
+
+[領域與年級對照](references/subjects/primary.tsv) · [操作說明](references/primary.md) · [實測範圍及限制](references/validation-v3.md)
 
 ## 第一次使用
 

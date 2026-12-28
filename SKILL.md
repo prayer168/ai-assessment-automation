@@ -1,11 +1,12 @@
 ---
 name: ai-assessment-automation
-description: 繁體中文智慧命題、審題、跨平台轉換與教師端自動匯入。適用學校教材、國語、自然、Kahoot、Wayground（Quizizz）或兩者同步建立、追加、驗證及歸檔。未安裝 Verify Content 時使用內建查核。
+description: 國小全領域智慧評量。依教材用繁體中文命題、審題，支援本土語文、新住民語文、臺灣手語影片題和跨域任務。可為 Kahoot! 和 Wayground（Quizizz）轉換題庫、協助匯入、追加、驗證及歸檔。未安裝 Verify Content 時使用內建查核。
 metadata:
-  version: 2.0.0
+  version: 3.0.0
 ---
 
 # AI 智慧評量
+國小命題先查 [領域規則](references/subjects/primary.tsv) 與 [使用及驗收](references/primary.md)。[代表題實測範圍](references/validation-v3.md)不代表新題庫已驗收。不得用離線測試代替真實匯入。
 執行 Python 時優先用技能目錄 .venv 的直譯器，輸出放在老師工作目錄。依使用者指定選擇平台和終點。只要求計畫、命題、審查或本機檔案就停在該階段。雙平台預設同文、同解、同目標，記錄作答方式與解析差異。要求最佳化時另建兩份資料，保留共同 origin_id，分開 prepare、查核、匯出。不要未經授權改寫、刪除、公開、開場、指派或購買功能。
 1. 讀 [流程](references/workflow.md)。國語讀 [國語](references/subjects/mandarin.md)，自然讀 [自然](references/subjects/science.md)。辨識教材來源、對象及目標。未取得教材請標記自編。先列雙向細目表，逐題設計。舊題庫保留原始內容、順序與來源。
 2. 依 [八步驗證](references/verification.md) 執行 detect 與 prepare，未裝其他技能也要逐題查核。若使用現有 Verify Content，先讀最高相容版本說明。保留來源和推導，錯誤或缺件時提供報表，依授權另存修訂版後全卷再驗。
